@@ -37,3 +37,11 @@ When a proposal is revised, an unchanged repair item keeps its approval or decli
 ## Repair status
 
 On the latest revision, the mechanic can select **Start work** for an approved item and then **Mark completed**. Refresh the customer link to see the same timestamped history. Progress follows unchanged approvals across revisions. Changing the item description or price requires renewed approval before starting work on the revised item.
+
+## Course demo
+
+Set a private `DEMO_PASSWORD` in `server/.env` (at least 8 characters, at most 72 bytes). From the repository root, run `npm --prefix server run seed:demo` against your local MongoDB. Start the server and client as described above, then sign in as `mechanic@repairproof.example` using that password.
+
+Open **Demo · Brake pads and cabin filter** and copy the customer link. Revision 1 totals €150. Revision 2 totals €160: the €120 brake pads are approved and in progress, while the filter changed from €30 to €40 and needs fresh approval. Decide on the filter in a private window, then refresh the mechanic dashboard and reopen the case.
+
+Rerunning the seed resets that sample case's proposals, decisions, and work history for another practice run. It preserves the customer link, attached photos, and other cases.
