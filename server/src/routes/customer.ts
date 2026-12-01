@@ -1,3 +1,4 @@
+import { decideItem } from "../controllers/decisions";
 import { Router } from "express";
 import { customerPhoto, customerProposal } from "../controllers/customer";
 
@@ -13,5 +14,6 @@ customerRouter.param("token", (_req, res, next, token: string) => {
   }
   next();
 });
+customerRouter.post("/:token/decisions", decideItem);
 customerRouter.get("/:token", customerProposal);
 customerRouter.get("/:token/photos/:key", customerPhoto);

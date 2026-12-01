@@ -19,7 +19,7 @@ function snapshot({ problem, items }: z.infer<typeof proposal>, number: number) 
 }
 
 export const listCases: RequestHandler = async (_req, res) => {
-  res.json(await RepairCase.find({ mechanic: res.locals.mechanicId }).select("title revisions photos updatedAt").sort({ updatedAt: -1 }).lean());
+  res.json(await RepairCase.find({ mechanic: res.locals.mechanicId }).select("title revisions photos decisions updatedAt").sort({ updatedAt: -1 }).lean());
 };
 
 export const createCase: RequestHandler = async (req, res) => {

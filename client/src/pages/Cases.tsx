@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { casesRequest, money, type RepairCase } from '../api/cases'
 import { ProposalForm } from '../components/ProposalForm'
 
+import { ItemDecision } from '../components/ItemDecision'
 import { CustomerLink } from '../components/CustomerLink'
 import { CasePhotos } from '../components/CasePhotos'
 
@@ -38,7 +39,9 @@ export function Cases() {
       <summary>Revision {r.number} · {money(r.totalCents)}</summary>
       <small>{new Date(r.createdAt).toLocaleString()}</small>
       <p>{r.problem}</p>
-      <ul>{r.items.map(i => <li key={i.itemId}>{i.description} · {money(i.priceCents)}</li>)}</ul>
+      <ul>{r.items.map(i => <li key={i.itemId}>{i.description} · {money(i.priceCents)}
+        <ItemDecision decision={selected.decisions?.find(d => d.revision === r.number && d.itemId === i.itemId)} />
+      </li>)}</ul>
     </details>)}
   </article>
   return <article><h2>Repair cases</h2>

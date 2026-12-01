@@ -27,3 +27,7 @@ Open a saved case, choose a JPEG or PNG up to 5 MiB, and select **Attach photo**
 ## Customer proposal link
 
 In a saved case, choose **Copy customer link** and send it manually. Anyone with the link can view that case without signing in. Refreshing shows the latest saved revision, expandable earlier revisions, and case photos. The same link works after edits. For a phone demo, access the mechanic app using an address reachable from the phone before copying the link. A deployed frontend must serve index.html for /customer/:token and forward /api to Express.
+
+## Customer decisions
+
+On the latest proposal, approve or decline each item individually and confirm the choice. A confirmed decision is final for that item and revision. Both views show the decision and its timestamp. Refresh the mechanic dashboard and reopen the case to see updates. Earlier revisions keep their decisions. If a revision changes while a customer is reviewing it, the customer must refresh before submitting.

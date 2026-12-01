@@ -1,6 +1,8 @@
 export interface RepairItem { itemId: string; description: string; priceCents: number }
 export interface Revision { number: number; createdAt: string; problem: string; items: RepairItem[]; totalCents: number }
-export interface RepairCase { _id: string; title: string; revisions: Revision[]; photos?: string[] }
+export type DecisionStatus = 'Approved' | 'Declined'
+export interface Decision { revision: number; itemId: string; status: DecisionStatus; decidedAt: string }
+export interface RepairCase { decisions?: Decision[]; _id: string; title: string; revisions: Revision[]; photos?: string[] }
 export const money = (cents: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' }).format(cents / 100)
 
 export async function casesRequest<T>(path = '', body?: unknown, method = body ? 'POST' : 'GET'): Promise<T> {

@@ -18,7 +18,7 @@ export const shareCase: RequestHandler = async (req, res) => {
 
 export const customerProposal: RequestHandler = async (req, res) => {
   const proposal = await RepairCase.findOne({ customerToken: String(req.params.token) })
-    .select("title revisions photos -_id").lean();
+    .select("title revisions photos decisions -_id").lean();
   if (!proposal) {
     res.status(404).json({ error: "Proposal not found." });
     return;
