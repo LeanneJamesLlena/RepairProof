@@ -3,6 +3,10 @@ import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 
+import { authRouter } from "./routes/auth";
+import { Mechanic } from "./models/mechanic";
+import type { NextFunction, Request, Response } from "express";
+
 const app = express();
 const port = Number(process.env.PORT) || 4000;
 
@@ -13,12 +17,19 @@ app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", db: mongoose.connection.readyState === 1 });
 });
 
+app.use("/api/auth", authRouter);
+app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
+  const status = err instanceof Error && "status" in err && typeof err.status === "number"
+    && err.status >= 400 && err.status < 500 ? err.status : 500;
+  res.status(status).json({ error: status === 500 ? "Server error." : "Invalid request body." });
+});
+
 async function start() {
   const uri = process.env.MONGODB_URI;
   if (!uri) throw new Error("MONGODB_URI is not set");
   await mongoose.connect(uri);
-  console.log("MongoDB connected");
-  app.listen(port, () => console.log(`Server listening on http://localhost:${port}`));
+  await Mechanic.init();
+  app.listen(port);
 }
 
 start().catch((err) => {
