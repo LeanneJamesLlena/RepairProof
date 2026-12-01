@@ -1,3 +1,4 @@
+import { withDecisionHistory } from "../proposals/decisions";
 import type { RequestHandler } from "express";
 import multer from "multer";
 import { RepairCase } from "../models/repairCase";
@@ -45,7 +46,7 @@ export const attachPhoto: RequestHandler = async (req, res) => {
       { _id: String(req.params.id), mechanic: res.locals.mechanicId },
       { $push: { photos: key } }, { returnDocument: "after" });
     if (updated) {
-      res.status(201).json(updated);
+      res.status(201).json(withDecisionHistory(updated.toObject()));
       return;
     }
   } catch (error) {
@@ -77,7 +78,7 @@ export const detachPhoto: RequestHandler = async (req, res) => {
     res.status(404).json({ error: "Case not found." });
     return;
   }
-  res.json(updated);
+  res.json(withDecisionHistory(updated.toObject()));
 };
 
 export const viewPhoto: RequestHandler = async (req, res) => {

@@ -1,3 +1,4 @@
+import { withDecisionHistory } from "../proposals/decisions";
 import { randomBytes } from "node:crypto";
 import type { RequestHandler } from "express";
 import { RepairCase } from "../models/repairCase";
@@ -23,7 +24,7 @@ export const customerProposal: RequestHandler = async (req, res) => {
     res.status(404).json({ error: "Proposal not found." });
     return;
   }
-  res.json(proposal);
+  res.json(withDecisionHistory(proposal));
 };
 
 export const customerPhoto: RequestHandler = async (req, res) => {

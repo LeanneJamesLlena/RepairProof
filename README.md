@@ -31,3 +31,5 @@ In a saved case, choose **Copy customer link** and send it manually. Anyone with
 ## Customer decisions
 
 On the latest proposal, approve or decline each item individually and confirm the choice. A confirmed decision is final for that item and revision. Both views show the decision and its timestamp. Refresh the mechanic dashboard and reopen the case to see updates. Earlier revisions keep their decisions. If a revision changes while a customer is reviewing it, the customer must refresh before submitting.
+
+When a proposal is revised, an unchanged repair item keeps its approval or decline and original decision time. Both views identify the source revision. Changing an item's description or price, or adding a new item, leaves it pending until the customer decides. Editing the overall problem description or reordering items preserves their decisions.
