@@ -23,3 +23,7 @@ The mechanic-only API supports GET and POST at /api/cases and POST at /api/cases
 ## Case photos
 
 Open a saved case, choose a JPEG or PNG up to 5 MiB, and select **Attach photo**. Select a thumbnail to open the full image. Photos belong to the case across proposal revisions. The server stores files in server/uploads and saves their generated references in MongoDB. Upload and image retrieval require the owning mechanic's token.
+
+## Customer proposal link
+
+In a saved case, choose **Copy customer link** and send it manually. Anyone with the link can view that case without signing in. Refreshing shows the latest saved revision, expandable earlier revisions, and case photos. The same link works after edits. For a phone demo, access the mechanic app using an address reachable from the phone before copying the link. A deployed frontend must serve index.html for /customer/:token and forward /api to Express.

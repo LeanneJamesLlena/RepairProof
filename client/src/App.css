@@ -21,3 +21,7 @@ summary { cursor: pointer; font-weight: 600; }
 article { overflow-wrap: anywhere; }
 .case-photos { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
 .case-photos img { display: block; width: 7rem; height: 7rem; object-fit: cover; border-radius: .3rem; }
+.customer section + section { margin-top: 1rem; }
+.repair-prices { list-style: none; padding: 0; }
+.repair-prices li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px solid #c8d6d3; padding-block: .6rem; }
+.repair-prices strong { white-space: nowrap; }

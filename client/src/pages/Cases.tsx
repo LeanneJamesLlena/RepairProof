@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { casesRequest, money, type RepairCase } from '../api/cases'
 import { ProposalForm } from '../components/ProposalForm'
 
+import { CustomerLink } from '../components/CustomerLink'
 import { CasePhotos } from '../components/CasePhotos'
 
 export function Cases() {
@@ -28,6 +29,7 @@ export function Cases() {
     <button className="switch" onClick={() => setSelected(undefined)}>Back to repair cases</button>
     <h2>{selected.title}</h2>
     <button onClick={() => setEditing(true)}>Revise proposal</button>
+    <CustomerLink key={selected._id} caseId={selected._id} />
     <CasePhotos repair={selected} onSaved={saved => {
       setCases(previous => previous.map(c => c._id === saved._id ? saved : c))
       setSelected(current => current?._id === saved._id ? saved : current)

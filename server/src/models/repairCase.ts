@@ -17,6 +17,7 @@ const revision = new Schema({
 export const RepairCase = model("RepairCase", new Schema({
   mechanic: { type: Schema.Types.ObjectId, required: true, index: true },
   title: { type: String, required: true },
+  customerToken: { type: String, unique: true, sparse: true, select: false },
   revisions: [revision],
   photos: [String],
 }, { timestamps: true }));
