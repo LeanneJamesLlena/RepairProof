@@ -19,3 +19,5 @@ fieldset { min-width: 0; display: grid; gap: .75rem; border: 1px solid #c8d6d3; 
 details { padding: .8rem 0; border-bottom: 1px solid #c8d6d3; }
 summary { cursor: pointer; font-weight: 600; }
 article { overflow-wrap: anywhere; }
+.case-photos { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+.case-photos img { display: block; width: 7rem; height: 7rem; object-fit: cover; border-radius: .3rem; }

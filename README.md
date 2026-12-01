@@ -19,3 +19,7 @@ Run `npm run build` in each directory and `npm run lint` in the client.
 Sign in, choose **New repair case**, enter a case title and problem description, and add priced repair items. Prices use euros and are stored as integer cents. Saving opens the case with its itemised total. **Revise proposal** adds a timestamped version. Expand an earlier revision to review its original details.
 
 The mechanic-only API supports GET and POST at /api/cases and POST at /api/cases/:id/revisions. Each case belongs to its creating mechanic. Revision requests include the base revision number so concurrent edits cannot overwrite each other.
+
+## Case photos
+
+Open a saved case, choose a JPEG or PNG up to 5 MiB, and select **Attach photo**. Select a thumbnail to open the full image. Photos belong to the case across proposal revisions. The server stores files in server/uploads and saves their generated references in MongoDB. Upload and image retrieval require the owning mechanic's token.

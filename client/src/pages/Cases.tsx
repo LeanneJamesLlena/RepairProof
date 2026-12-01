@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { casesRequest, money, type RepairCase } from '../api/cases'
 import { ProposalForm } from '../components/ProposalForm'
 
+import { CasePhotos } from '../components/CasePhotos'
+
 export function Cases() {
   const [cases, setCases] = useState<RepairCase[]>([])
   const [selected, setSelected] = useState<RepairCase>()
@@ -26,6 +28,10 @@ export function Cases() {
     <button className="switch" onClick={() => setSelected(undefined)}>Back to repair cases</button>
     <h2>{selected.title}</h2>
     <button onClick={() => setEditing(true)}>Revise proposal</button>
+    <CasePhotos repair={selected} onSaved={saved => {
+      setCases(previous => previous.map(c => c._id === saved._id ? saved : c))
+      setSelected(current => current?._id === saved._id ? saved : current)
+    }} />
     {selected.revisions.slice().reverse().map(r => <details key={r.number} open={r.number === selected.revisions.length}>
       <summary>Revision {r.number} · {money(r.totalCents)}</summary>
       <small>{new Date(r.createdAt).toLocaleString()}</small>
