@@ -44,3 +44,67 @@ article { overflow-wrap: anywhere; }
   .customer .case-photos img { width: 100%; height: auto; aspect-ratio: 1; }
   .customer small { font-size: .9rem; }
 }
+
+/* Shared surfaces and controls */
+:root { --ink: #172e35; --line: #d3ddd9; --muted: #4d6563; --accent: #136653; }
+body { color: var(--ink); background: #edf2ef; }
+button { border-radius: .55rem; background: var(--accent); padding-inline: 1.05rem; }
+button:disabled { opacity: .65; cursor: wait; }
+button.secondary { background: white; color: var(--ink); border: 1px solid #aebeba; }
+button.secondary:hover { background: #e6efeb; }
+h1 { font-size: clamp(1.8rem, 3.5vw, 2.85rem); letter-spacing: -.045em; margin-bottom: .35rem; }
+h2, h3 { letter-spacing: -.025em; }
+section, .case-layout aside, .proposal-editor { border: 1px solid var(--line); background: white; border-radius: 1rem; box-shadow: 0 4px 18px #172e3508; }
+main.workspace, main.workspace:has(article), main.workspace:has(fieldset) { width: min(100%, 76rem); max-width: none; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3.5rem) 3rem; }
+.app-bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.15rem 0; border-bottom: 1px solid #c5d3cd; }
+.brand { display: inline-flex; align-items: center; gap: .55rem; letter-spacing: -.05em; }
+.brand::before { content: ''; width: 1.55rem; height: 1.55rem; border-radius: .45rem; background: linear-gradient(130deg, #163f36 38%, #a5e0b5 39% 53%, #26745e 54%); }
+.account, .case-actions, .form-actions { display: flex; align-items: flex-start; flex-wrap: wrap; gap: .65rem; }
+.account { align-items: center; justify-content: flex-end; color: var(--muted); font-size: .85rem; font-weight: 500; overflow-wrap: anywhere; }
+.workspace article { margin-top: 1.5rem; }
+.back { background: transparent; color: var(--muted); padding-inline: 0; }
+.back:hover { background: transparent; color: var(--accent); text-decoration: underline; }
+.case-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin: .5rem 0 1.5rem; }
+.case-heading small { color: var(--muted); font-weight: 600; }
+.case-heading h1 { margin: .15rem 0 0; }
+.case-actions label, .case-actions [role=status] { font-size: .85rem; max-width: 20rem; }
+.case-actions label { margin-top: .5rem; }
+.case-layout { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(16rem, 1fr); align-items: start; gap: 1.25rem; }
+.case-layout section, .case-layout aside, .proposal-editor { padding: clamp(1.1rem, 2.4vw, 1.75rem); min-width: 0; }
+.case-layout h2, .case-layout h3 { margin: 0 0 1.1rem; font-size: 1.2rem; }
+.proposals { border-top: 4px solid var(--accent); }
+.proposals summary { padding: .6rem .25rem; min-height: 44px; }
+.proposals summary strong { float: right; color: var(--accent); }
+.proposals details:last-child { border-bottom: 0; }
+.line-items, .case-list { padding: 0; list-style: none; }
+.line-items li { padding: .85rem 0; border-top: 1px solid var(--line); }
+.line-items .item-price { flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.line-items small { color: var(--muted); }
+.line-items button { margin-top: .5rem; }
+.case-layout aside form { padding: .85rem; border: 1px dashed #acc4b8; border-radius: .7rem; background: #f5f8f6; }
+.case-layout aside input[type=file] { min-width: 0; font-size: .85rem; padding: .4rem; background: white; }
+.case-layout aside form button { justify-self: start; }
+.case-photos > div { display: grid; justify-items: start; }
+.case-photos .switch { margin: 0; font-size: .83rem; color: #854340; }
+.case-list { background: white; border-radius: 1rem; overflow: hidden; }
+.case-list li + li { border-top: 1px solid var(--line); }
+.case-list .switch { width: 100%; margin: 0; padding: 1.15rem; display: flex; justify-content: space-between; gap: 1rem; align-items: center; text-align: left; text-decoration: none; }
+.case-list small { display: block; color: var(--muted); font-weight: 400; }
+.proposal-editor { max-width: 48rem; margin: 1.5rem auto; }
+.proposal-editor h2 { margin: 0; }
+.proposal-editor > button { justify-self: start; }
+.form-actions { padding-top: 1rem; border-top: 1px solid var(--line); }
+.form-actions .switch { margin: 0; }
+@media (max-width: 48rem) {
+  .case-layout { grid-template-columns: minmax(0, 1fr); }
+  .case-heading { align-items: flex-start; }
+  .account { gap: .35rem; }
+  .account span { max-width: 14rem; }
+}
+@media (max-width: 30rem) {
+  .app-bar { flex-wrap: wrap; }
+  .account { justify-content: space-between; width: 100%; }
+  .case-actions { width: 100%; }
+  .case-actions > * { flex: 1 1 9rem; }
+  .case-actions button { width: 100%; }
+}

@@ -27,7 +27,7 @@ export function ProposalForm({ repair, onSave, onCancel }: {
     } catch (e) { setError(e instanceof Error ? e.message : 'Could not save proposal.') }
     finally { setBusy(false) }
   }
-  return <form onSubmit={submit}>
+  return <form className="proposal-editor" onSubmit={submit}>
     <h2>{repair ? 'Revise proposal' : 'New repair case'}</h2>
     {!repair && <label>Case title<input name="title" required maxLength={120} /></label>}
     <label>Problem description<textarea name="problem" required maxLength={4000} defaultValue={latest?.problem} /></label>
@@ -39,7 +39,7 @@ export function ProposalForm({ repair, onSave, onCancel }: {
     <button type="button" disabled={rows.length >= 100} onClick={() => setRows([...rows, blank()])}>Add repair item</button>
     <strong>Total {money(items.reduce((sum, i) => sum + i.priceCents, 0))}</strong>
     {error && <p role="alert">{error}</p>}
-    <button disabled={busy}>{busy ? 'Saving…' : 'Save proposal'}</button>
-    <button type="button" className="switch" disabled={busy} onClick={onCancel}>Cancel</button>
+    <div className="form-actions"><button disabled={busy}>{busy ? 'Saving…' : 'Save proposal'}</button>
+    <button type="button" className="switch" disabled={busy} onClick={onCancel}>Cancel</button></div>
   </form>
 }

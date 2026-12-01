@@ -52,14 +52,14 @@ export default function App() {
     }
   }
 
-  return <main>
-    <header>RepairProof</header>
-    {email ? <section>
-      <h1>Mechanic dashboard</h1>
-      <p>Signed in as {email}</p>
-      <button onClick={() => { sessionStorage.removeItem('mechanicToken'); setEmail('') }}>Sign out</button>
-      <Cases />
-    </section> : <section>
+  return <main className={email ? 'workspace' : 'auth'}>
+    <header className="app-bar">
+      <strong className="brand">RepairProof</strong>
+      {email && <div className="account"><span>{email}</span>
+        <button className="secondary" onClick={() => { sessionStorage.removeItem('mechanicToken'); setEmail('') }}>Sign out</button>
+      </div>}
+    </header>
+    {email ? <Cases /> : <section>
       <h1>{register ? 'Create mechanic account' : 'Mechanic sign-in'}</h1>
       <form onSubmit={submit}>
         <label>Email<input name="email" type="email" autoComplete="username" required /></label>

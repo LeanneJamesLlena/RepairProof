@@ -20,7 +20,7 @@ export function CustomerLink({ caseId }: { caseId: string }) {
     } catch { setMessage('Could not get the customer link. Please try again.') }
     finally { setBusy(false) }
   }
-  return <div><button className="switch" onClick={copy} disabled={busy}>Copy customer link</button>
+  return <div><button className="secondary" onClick={copy} disabled={busy}>Copy customer link</button>
     {url && <label>Customer link<input readOnly value={url} onFocus={e => e.currentTarget.select()} /></label>}
     <span role="status">{message}</span>
   </div>

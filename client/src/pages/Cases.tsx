@@ -32,27 +32,30 @@ export function Cases() {
     setEditing(false)
   }} />
   if (selected) return <article>
-    <button className="switch" onClick={() => setSelected(undefined)}>Back to repair cases</button>
-    <h2>{selected.title}</h2>
+    <button className="back" onClick={() => setSelected(undefined)}>← Repair cases</button>
+    <div className="case-heading"><div><small>Mechanic dashboard</small><h1>{selected.title}</h1></div>
+    <div className="case-actions">
     <button onClick={() => setEditing(true)}>Revise proposal</button>
     <CustomerLink key={selected._id} caseId={selected._id} />
-    <CasePhotos repair={selected} onSaved={updateCase} />
+    </div></div>
+    <div className="case-layout"><section className="proposals"><h2>Proposal history</h2>
     {selected.revisions.slice().reverse().map(r => <details key={r.number} open={r.number === selected.revisions.length}>
-      <summary>Revision {r.number} · {money(r.totalCents)}</summary>
+      <summary>Revision {r.number} <strong>{money(r.totalCents)}</strong></summary>
       <small>{new Date(r.createdAt).toLocaleString()}</small>
       <p>{r.problem}</p>
-      <ul>{r.items.map(i => {
+      <ul className="line-items">{r.items.map(i => {
         const decision = selected.decisions?.find(d => d.revision === r.number && d.itemId === i.itemId)
-        return <li key={i.itemId}>{i.description} · {money(i.priceCents)}
+        return <li key={i.itemId}><div className="item-price"><b>{i.description}</b><strong>{money(i.priceCents)}</strong></div>
         <ItemDecision decision={decision} />
         {r.number === selected.revisions.length && decision?.status === 'Approved' &&
           <WorkAction caseId={selected._id} decision={decision} onSaved={updateCase} />}
       </li>})}</ul>
-    </details>)}
+    </details>)}</section>
+    <aside><CasePhotos repair={selected} onSaved={updateCase} /></aside></div>
   </article>
-  return <article><h2>Repair cases</h2>
-    <button onClick={() => setEditing(true)}>New repair case</button>
+  return <article><div className="case-heading"><div><small>Mechanic dashboard</small><h1>Repair cases</h1></div>
+    <button onClick={() => setEditing(true)}>New repair case</button></div>
     {cases.length === 0 && <p>No repair cases yet.</p>}
-    <ul>{cases.map(c => <li key={c._id}><button className="switch" onClick={() => setSelected(c)}>{c.title}</button></li>)}</ul>
+    <ul className="case-list">{cases.map(c => <li key={c._id}><button className="switch" onClick={() => setSelected(c)}><span><b>{c.title}</b><small>Revision {c.revisions.length}</small></span><strong>{money(c.revisions[c.revisions.length - 1].totalCents)} ›</strong></button></li>)}</ul>
   </article>
 }
