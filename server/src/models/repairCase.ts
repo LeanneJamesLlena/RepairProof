@@ -20,6 +20,13 @@ export const RepairCase = model("RepairCase", new Schema({
   customerToken: { type: String, unique: true, sparse: true, select: false },
   revisions: [revision],
   photos: [String],
+  workHistory: [new Schema({
+    revision: { type: Number, required: true },
+    approvalRevision: { type: Number, required: true },
+    itemId: { type: String, required: true },
+    status: { type: String, enum: ["In progress", "Completed"], required: true },
+    changedAt: { type: Date, required: true },
+  }, { _id: false })],
   decisions: [new Schema({
     revision: { type: Number, required: true },
     itemId: { type: String, required: true },

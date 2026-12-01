@@ -17,7 +17,7 @@ export const decideItem: RequestHandler = async (req, res) => {
   }
   const { revision, itemId, status } = parsed.data;
   const token = { customerToken: String(req.params.token) };
-  const fields = "title revisions photos decisions -_id";
+  const fields = "title revisions photos workHistory decisions -_id";
   const current = await RepairCase.findOne(token).select(fields).lean();
   if (!current) {
     res.status(404).json({ error: "Proposal not found." });
