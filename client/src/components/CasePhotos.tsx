@@ -39,12 +39,24 @@ export function CasePhotos({ repair, onSaved }: { repair: RepairCase; onSaved: (
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Upload failed.') }
     finally { setBusy(false) }
   }
+  async function remove(key: string) {
+    if (!window.confirm('Remove this photo from the case and customer link?')) return
+    setBusy(true)
+    setError('')
+    try {
+      onSaved(await casesRequest<RepairCase>(path + '/' + key, undefined, 'DELETE'))
+    } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not remove photo.') }
+    finally { setBusy(false) }
+  }
   return <div><h3>Case photos</h3>
     <form onSubmit={submit}><label>Choose a JPEG or PNG (up to 5 MiB)
       <input type="file" name="photo" accept="image/jpeg,image/png" required />
-    </label><button disabled={busy}>{busy ? 'Uploading…' : 'Attach photo'}</button></form>
+    </label><button disabled={busy}>Attach photo</button></form>
     {error && <p role="alert">{error}</p>}
     <div className="case-photos">{repair.photos?.map((key, index) =>
-      <Photo key={key} path={'/api/cases' + path + '/' + key} index={index + 1} />)}</div>
+      <div key={key}><Photo path={'/api/cases' + path + '/' + key} index={index + 1} />
+        <button type="button" className="switch" disabled={busy} aria-label={'Remove photo ' + (index + 1)}
+          onClick={() => remove(key)}>Remove photo</button>
+      </div>)}</div>
   </div>
 }

@@ -3,10 +3,10 @@ export interface Revision { number: number; createdAt: string; problem: string; 
 export interface RepairCase { _id: string; title: string; revisions: Revision[]; photos?: string[] }
 export const money = (cents: number) => new Intl.NumberFormat(undefined, { style: 'currency', currency: 'EUR' }).format(cents / 100)
 
-export async function casesRequest<T>(path = '', body?: unknown): Promise<T> {
+export async function casesRequest<T>(path = '', body?: unknown, method = body ? 'POST' : 'GET'): Promise<T> {
   const multipart = body instanceof FormData
   const response = await fetch('/api/cases' + path, {
-    method: body ? 'POST' : 'GET',
+    method,
     headers: { Authorization: 'Bearer ' + sessionStorage.getItem('mechanicToken'), ...(multipart ? {} : { 'Content-Type': 'application/json' }) },
     body: multipart ? body : body ? JSON.stringify(body) : undefined,
   })

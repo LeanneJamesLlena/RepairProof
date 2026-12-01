@@ -1,4 +1,4 @@
-import { attachPhoto, checkCase, parsePhoto, viewPhoto } from "../controllers/photos";
+import { attachPhoto, detachPhoto, checkCase, parsePhoto, viewPhoto } from "../controllers/photos";
 import { shareCase } from "../controllers/customer";
 import { Router } from "express";
 import { requireMechanic } from "../middleware/auth";
@@ -12,3 +12,4 @@ caseRouter.post("/", createCase);
 caseRouter.post("/:id/revisions", reviseCase);
 caseRouter.post("/:id/photos", checkCase, parsePhoto, attachPhoto);
 caseRouter.get("/:id/photos/:key", checkCase, viewPhoto);
+caseRouter.delete("/:id/photos/:key", checkCase, detachPhoto);

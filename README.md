@@ -22,7 +22,7 @@ The mechanic-only API supports GET and POST at /api/cases and POST at /api/cases
 
 ## Case photos
 
-Open a saved case, choose a JPEG or PNG up to 5 MiB, and select **Attach photo**. Select a thumbnail to open the full image. Photos belong to the case across proposal revisions. The server stores files in server/uploads and saves their generated references in MongoDB. Upload and image retrieval require the owning mechanic's token.
+Open a saved case, choose a JPEG or PNG up to 5 MiB, and select **Attach photo**. Select a thumbnail to open the full image. The case owner can choose **Remove photo** and confirm at any time. Refresh the customer link to see the updated photos. Removing a photo preserves all proposal revisions. Photos belong to the case across proposal revisions. The server stores files in server/uploads and saves their generated references in MongoDB. Upload and image retrieval require the owning mechanic's token.
 
 ## Customer proposal link
 

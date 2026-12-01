@@ -56,9 +56,33 @@ export const attachPhoto: RequestHandler = async (req, res) => {
   res.status(404).json({ error: "Case not found." });
 };
 
+const validPhotoKey = /^[a-f0-9-]{36}\.(jpg|png)$/;
+
+export const detachPhoto: RequestHandler = async (req, res) => {
+  const key = String(req.params.key);
+  const owner = { _id: String(req.params.id), mechanic: res.locals.mechanicId };
+  if (!validPhotoKey.test(key) || !await RepairCase.exists({ ...owner, photos: key })) {
+    res.status(404).json({ error: "Photo not found." });
+    return;
+  }
+  try {
+    await removePhoto(key);
+  } catch (error) {
+    // A retry can finish removing the reference if the file is already gone.
+    if (!(error instanceof Error && "code" in error && error.code === "ENOENT")) throw error;
+  }
+  const updated = await RepairCase.findOneAndUpdate(owner, { $pull: { photos: key } },
+    { returnDocument: "after", timestamps: false });
+  if (!updated) {
+    res.status(404).json({ error: "Case not found." });
+    return;
+  }
+  res.json(updated);
+};
+
 export const viewPhoto: RequestHandler = async (req, res) => {
   const key = String(req.params.key);
-  if (!/^[a-f0-9-]{36}\.(jpg|png)$/.test(key) || !await RepairCase.exists({
+  if (!validPhotoKey.test(key) || !await RepairCase.exists({
     _id: String(req.params.id), mechanic: res.locals.mechanicId, photos: key,
   })) {
     res.status(404).json({ error: "Photo not found." });
