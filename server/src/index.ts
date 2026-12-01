@@ -4,6 +4,7 @@ import cors from "cors";
 import mongoose from "mongoose";
 
 import { authRouter } from "./routes/auth";
+import { caseRouter } from "./routes/cases";
 import { Mechanic } from "./models/mechanic";
 import type { NextFunction, Request, Response } from "express";
 
@@ -18,6 +19,7 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.use("/api/auth", authRouter);
+app.use("/api/cases", caseRouter);
 app.use((err: unknown, _req: Request, res: Response, _next: NextFunction) => {
   const status = err instanceof Error && "status" in err && typeof err.status === "number"
     && err.status >= 400 && err.status < 500 ? err.status : 500;

@@ -11,3 +11,11 @@ button:hover { background: #12443d; }
 .switch { margin-top: .75rem; background: transparent; color: #18574e; text-decoration: underline; }
 .switch:hover { background: #edf4f2; }
 [role=alert] { color: #8f2323; }
+
+main:has(article), main:has(fieldset) { max-width: 46rem; }
+article, section > form:has(fieldset) { margin-top: 2rem; }
+textarea { min-height: 6rem; padding: .6rem; font: inherit; resize: vertical; }
+fieldset { min-width: 0; display: grid; gap: .75rem; border: 1px solid #c8d6d3; }
+details { padding: .8rem 0; border-bottom: 1px solid #c8d6d3; }
+summary { cursor: pointer; font-weight: 600; }
+article { overflow-wrap: anywhere; }

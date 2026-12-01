@@ -13,3 +13,9 @@ Run `npm run dev` in each directory in separate terminals. Open http://localhost
 POST /api/auth/register and POST /api/auth/login accept JSON with email and password and return an eight-hour bearer token. GET /api/auth/me requires the token in the Authorization header and returns the signed-in email.
 
 Run `npm run build` in each directory and `npm run lint` in the client.
+
+## Repair cases and proposals
+
+Sign in, choose **New repair case**, enter a case title and problem description, and add priced repair items. Prices use euros and are stored as integer cents. Saving opens the case with its itemised total. **Revise proposal** adds a timestamped version. Expand an earlier revision to review its original details.
+
+The mechanic-only API supports GET and POST at /api/cases and POST at /api/cases/:id/revisions. Each case belongs to its creating mechanic. Revision requests include the base revision number so concurrent edits cannot overwrite each other.

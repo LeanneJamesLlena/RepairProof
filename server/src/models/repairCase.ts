@@ -1,0 +1,21 @@
+import { model, Schema } from "mongoose";
+
+const item = new Schema({
+  itemId: { type: String, required: true },
+  description: { type: String, required: true },
+  priceCents: { type: Number, required: true },
+}, { _id: false });
+
+const revision = new Schema({
+  number: { type: Number, required: true },
+  createdAt: { type: Date, default: Date.now },
+  problem: { type: String, required: true },
+  items: [item],
+  totalCents: { type: Number, required: true },
+});
+
+export const RepairCase = model("RepairCase", new Schema({
+  mechanic: { type: Schema.Types.ObjectId, required: true, index: true },
+  title: { type: String, required: true },
+  revisions: [revision],
+}, { timestamps: true }));

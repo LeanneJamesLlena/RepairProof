@@ -1,3 +1,4 @@
+import { Cases } from "./pages/Cases"
 import { useEffect, useState, type FormEvent } from 'react'
 import './App.css'
 
@@ -57,6 +58,7 @@ export default function App() {
       <h1>Mechanic dashboard</h1>
       <p>Signed in as {email}</p>
       <button onClick={() => { sessionStorage.removeItem('mechanicToken'); setEmail('') }}>Sign out</button>
+      <Cases />
     </section> : <section>
       <h1>{register ? 'Create mechanic account' : 'Mechanic sign-in'}</h1>
       <form onSubmit={submit}>
